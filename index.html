@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>اختبار الدعم الفني – الأجهزة والطابعات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#00ABAB; --teal-light:#A2E0E1; --teal-dark:#005F61;
+  --slate:#E8F1F0; --blue-grey:#69879C;
+  --bg:#0A1717; --card:#0F2423; --line:#1D3C3A; --danger:#E5534B; --tile:#12403C;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--slate); line-height:1.9; font-size:16px;
+  -webkit-text-size-adjust:100%;
+}
+.top{background:#0C1F1E; border-bottom:1px solid var(--line); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:14px}
+.top .brand{font-weight:700; font-size:22px; letter-spacing:.2px}
+.top .sep{width:1px; height:22px; background:var(--teal)}
+.top h1{margin:0; font-size:16px; font-weight:500; color:var(--teal-light)}
+.wrap{max-width:760px; margin:0 auto; padding:22px 16px 60px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 24px; }
+h2{margin:0 0 10px; color:#fff; font-size:21px; font-weight:700}
+p{margin:0 0 12px}
+.hidden{display:none !important}
+.rules{color:var(--blue-grey); margin:6px 0 16px}
+.rules strong{color:var(--danger)}
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0 8px}
+.tile{background:var(--tile); border-radius:14px; padding:14px 16px; color:var(--slate); font-size:15px; line-height:1.7}
+.tile b{display:block; font-size:28px; color:var(--teal); line-height:1.3}
+@media (max-width:620px){.tiles{grid-template-columns:1fr}}
+.secs{margin:14px 0 6px; padding:0; list-style:none}
+.secs li{display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line)}
+.secs li:last-child{border-bottom:0}
+.secs b{color:var(--teal-dark)}
+label{display:block; margin:16px 0 6px; font-weight:600; color:#fff; font-size:15px}
+input[type=text],input[type=email]{
+  width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px;
+  font:inherit; color:var(--slate); background:#0C1F1E; direction:rtl;
+}
+input::placeholder{color:#5F7F7C}
+input:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,171,171,.18)}
+input[type=email]{direction:ltr; text-align:right}
+.btn{
+  appearance:none; border:0; cursor:pointer; font:inherit; font-weight:600;
+  background:var(--teal-dark); color:#fff; padding:12px 28px; border-radius:10px; margin-top:20px;
+  transition:background .15s;
+}
+.btn:hover{background:var(--teal)}
+.btn:disabled{background:#14403C; color:#7FA09C; opacity:.8; cursor:not-allowed}
+.err{color:var(--danger); margin-top:12px; min-height:1.6em; font-size:15px}
+
+textarea{width:100%; min-height:170px; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px; font:inherit; color:var(--slate); background:#0C1F1E; resize:vertical}
+textarea:focus{outline:none; border-color:var(--teal)}
+
+/* quiz */
+.bar{position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px; margin:0 auto; padding:10px 16px; display:flex; justify-content:space-between; gap:10px; align-items:center; font-size:14px}
+.timer{display:flex; gap:18px}
+.timer span{color:var(--blue-grey)}
+.timer strong{color:var(--teal-light); font-variant-numeric:tabular-nums; margin-right:4px}
+.prog{height:5px; background:var(--line)}
+.prog i{display:block; height:100%; width:0; background:var(--teal); transition:width .25s}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center}
+.chip{font-size:13px; padding:2px 12px; border-radius:20px; background:#12403C; color:var(--teal-light); border:1px solid #1D5A54}
+.chip.n{background:var(--teal-dark); color:#fff; border-color:var(--teal-dark)}
+.q{font-size:18px; font-weight:600; color:#fff; margin-bottom:18px; line-height:2}
+.opts{display:grid; gap:10px}
+.opt{
+  appearance:none; text-align:right; font:inherit; color:var(--slate); background:#0C1F1E; cursor:pointer;
+  border:1.5px solid var(--line); border-radius:12px; padding:13px 16px; display:flex; gap:12px; align-items:flex-start;
+  transition:border-color .12s, background .12s;
+}
+.opt:hover{border-color:var(--teal)}
+.opt .dot{flex:0 0 20px; height:20px; border-radius:50%; border:2px solid var(--blue-grey); margin-top:5px; position:relative}
+.opt.sel{border-color:var(--teal); background:#12403C}
+.opt.sel .dot{border-color:var(--teal)}
+.opt.sel .dot::after{content:""; position:absolute; inset:3px; border-radius:50%; background:var(--teal)}
+.opt.tf{justify-content:center; font-weight:600; font-size:18px; padding:14px}
+.opt.tf .dot{display:none}
+.away{background:#3A1B1A; color:#FF8A80; border:1px solid #6B2B28; border-radius:10px; padding:9px 14px; margin-bottom:14px; font-size:15px}
+.foot{display:flex; justify-content:space-between; align-items:center}
+
+/* result */
+.score{width:150px; height:150px; border-radius:50%; margin:6px auto 14px; display:flex; flex-direction:column; align-items:center; justify-content:center; border:8px solid var(--teal); color:#fff}
+.score.fail{border-color:var(--blue-grey); color:var(--slate)}
+.score b{font-size:44px; line-height:1.1}
+.score small{font-size:13px; color:var(--blue-grey)}
+.verdict{text-align:center; font-size:20px; font-weight:700; margin-bottom:4px; color:var(--teal-light)}
+.verdict.fail{color:var(--slate)}
+.sub{text-align:center; color:var(--blue-grey); margin-bottom:18px}
+table{width:100%; border-collapse:collapse; margin:10px 0 6px}
+th,td{padding:10px 12px; text-align:right; border-bottom:1px solid var(--line)}
+th{background:#12403C; color:var(--teal-light); font-weight:600}
+td:last-child,th:last-child{text-align:center}
+.done{color:var(--blue-grey); text-align:center; margin-top:16px}
+.spin{display:inline-block; width:18px; height:18px; border:3px solid var(--teal-light); border-top-color:var(--teal); border-radius:50%; animation:sp .8s linear infinite; vertical-align:middle; margin-left:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:520px){ .card{padding:20px 16px} .q{font-size:17px} }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <span class="brand">رِواء</span><span class="sep"></span>
+  <h1 id="examTitle">اختبار الدعم الفني – الأجهزة والطابعات</h1>
+</div>
+
+<!-- شاشة البداية -->
+<div class="wrap" id="sIntro">
+  <div class="card">
+    <h2>قبل ما تبدأ</h2>
+    <div id="introBody"><p><span class="spin"></span>جاري تحميل بيانات الاختبار…</p></div>
+    <div id="introForm" class="hidden">
+      <p class="rules" id="rulesP"></p>
+      <div class="tiles" id="secList"></div>
+      <label for="name">اسمك الكامل</label>
+      <input type="text" id="name" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد">
+      <label for="email">إيميل العمل</label>
+      <input type="email" id="email" maxlength="120" autocomplete="email" placeholder="name@rewaa.com">
+      <div class="err" id="introErr"></div>
+      <button class="btn" id="btnStart">ابدأ الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<!-- شاشة الأسئلة -->
+<div class="hidden" id="sQuiz">
+  <div class="bar">
+    <div class="bar-in">
+      <div id="qCount" style="font-weight:600;color:var(--teal-light)"></div>
+      <div class="timer">
+        <div><span>السؤال</span><strong id="tQ">0:00</strong></div>
+        <div><span>الاختبار</span><strong id="tAll">0:00</strong></div>
+      </div>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="away hidden" id="awayMsg">تم تسجيل خروجك من صفحة الاختبار</div>
+      <div class="meta"><span class="chip" id="chipSec"></span><span class="chip n" id="chipPts"></span></div>
+      <div class="q" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="foot">
+        <div class="err" id="qErr" style="margin:0"></div>
+        <button class="btn" id="btnNext" disabled style="margin-top:20px">التالي</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- شاشة النتيجة -->
+<div class="wrap hidden" id="sEnd">
+  <div class="card">
+    <h2 id="endTitle">انتهى الاختبار</h2>
+    <div id="endWait"><p><span class="spin"></span>جاري تصحيح الإجابات وحفظ النتيجة…</p></div>
+    <div id="endRetry" class="hidden">
+      <p class="err" id="endErr"></p>
+      <button class="btn" id="btnRetry">إعادة المحاولة</button>
+    </div>
+    <div id="endRes" class="hidden">
+      <div class="score" id="scoreBox"><b id="scoreNum">0</b><small id="scoreMax"></small></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="sub" id="subLine"></div>
+      <table>
+        <thead><tr><th>القسم</th><th>الصحيح</th></tr></thead>
+        <tbody id="byBody"></tbody>
+      </table>
+      <p class="done">تم حفظ إجاباتك. تقدر تقفل الصفحة.</p>
+    </div>
+  </div>
+</div>
+
+<!-- رسالة عامة (مغلق / خطأ) -->
+<div class="wrap hidden" id="sMsg">
+  <div class="card"><h2 id="msgTitle"></h2><p id="msgBody"></p></div>
+</div>
+
+<script>
+/* ======== ضعي هنا رابط الـ Web app بعد النشر (ينتهي بـ /exec) ======== */
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzdQWW60v-1aCAQUvz6OJ3ryrgJqJZ_r7FeDxXDgJhdyrrtiP7A6pQlFJvbaQ9mRGMfpQ/exec';
+/* ===================================================================== */
+
+const LABEL = { A: 'اختيار من متعدد', B: 'ترتيب خطوات', C: 'سيناريو مكتوب', D: 'عملي على الجهاز' };
+const isText = q => q.s === 'C' || q.s === 'D';
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+const S = {
+  id: null, domain: '', pass: 80, qs: [], idx: 0, sel: null, running: false, finished: false,
+  examStart: 0, qStart: 0, qOut: 0, qAway: 0, totOut: 0, totAway: 0, awayStart: null,
+  pending: [], failed: []
+};
+
+function show(id) {
+  ['sIntro', 'sQuiz', 'sEnd', 'sMsg'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+  window.scrollTo(0, 0);
+}
+function message(title, body) { $('msgTitle').textContent = title; $('msgBody').textContent = body; show('sMsg'); }
+
+/* ---------- الاتصال بالاسكريبت ---------- */
+function configured() { return WEB_APP_URL && WEB_APP_URL.indexOf('PASTE_') !== 0; }
+async function api(body, tries) {
+  tries = tries || 3;
+  for (let t = 0; t < tries; t++) {
+    try {
+      const r = await fetch(WEB_APP_URL, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body)
+      });
+      return await r.json();
+    } catch (e) { await sleep(800 * (t + 1)); }
+  }
+  return { ok: false, error: 'network' };
+}
+
+/* ---------- تحميل بيانات الاختبار ---------- */
+async function boot() {
+  if (!configured()) {
+    $('introBody').innerHTML = '<p class="err">لم يتم ربط الصفحة بالاسكريبت بعد. ضعي رابط الـ Web app في المتغير WEB_APP_URL داخل ملف الصفحة.</p>';
+    return;
+  }
+  try {
+    const r = await fetch(WEB_APP_URL);
+    const j = await r.json();
+    if (!j.ok) throw new Error('bad');
+    if (j.title) { $('examTitle').textContent = j.title; document.title = j.title; }
+    S.pass = j.pass; S.domain = j.domain;
+    if (!j.open) { $('introBody').innerHTML = '<p>الاختبار مغلق حاليًا.</p>'; return; }
+    if (!j.total) { $('introBody').innerHTML = '<p>ما فيه أسئلة جاهزة في الاختبار حاليًا.</p>'; return; }
+    const ul = $('secList'); ul.innerHTML = '';
+    const pw = p => p === 1 ? 'درجة' : p === 2 ? 'درجتين' : p + ' درجات';
+    ['A', 'B', 'C', 'D'].forEach(k => {
+      if (!j.counts[k]) return;
+      const d = document.createElement('div'); d.className = 'tile';
+      d.innerHTML = '<b>' + j.counts[k] + '</b>' + LABEL[k] + ' · ' + pw(j.pts[k]) + ' للسؤال';
+      ul.appendChild(d);
+    });
+    $('rulesP').innerHTML = j.total + ' سؤال: اختيار من متعدد، وترتيب خطوات، وأسئلة مكتوبة، وتطبيق عملي على الجهاز. سؤال واحد بالشاشة، وما تقدر ترجع للسؤال اللي قبله. الوقت يُحسب لكل سؤال وللاختبار كامل، ودرجة الاختيار والترتيب تظهر بعد ما تخلص، والمكتوب والعملي يصححه المقيّم. <strong>الخروج من صفحة الاختبار (تبويب ثاني أو تطبيق ثاني) يُسجَّل لكل سؤال.</strong>';
+    $('introBody').classList.add('hidden');
+    $('introForm').classList.remove('hidden');
+  } catch (e) {
+    $('introBody').innerHTML = '<p class="err">تعذّر تحميل الاختبار. تأكدي من الاتصال بالإنترنت ثم حدّثي الصفحة.</p>';
+  }
+}
+
+/* ---------- البدء ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+$('btnStart').onclick = async () => {
+  const name = $('name').value.trim();
+  $('introErr').textContent = '';
+  if (name.length < 3) { $('introErr').textContent = 'اكتب اسمك الكامل (٣ حروف على الأقل).'; return; }
+  $('btnStart').disabled = true;
+  const email = $('email').value.trim().toLowerCase();
+  if (!email || (S.domain && !email.endsWith('@' + S.domain))) { $('introErr').textContent = 'اكتب إيميل العمل' + (S.domain ? ' المنتهي بـ @' + S.domain : '') + '.'; $('btnStart').disabled = false; return; }
+  const r = await api({ action: 'start', name: name, email: email }, 1);
+  if (!r.ok) {
+    $('btnStart').disabled = false;
+    const m = { closed: 'الاختبار مغلق حاليًا.', name: 'اكتب اسمك الكامل.', email: 'اكتب إيميل العمل الصحيح.', attempted: 'سبق ودخلت الاختبار بهذا الإيميل. كلم المسؤول.', no_questions: 'ما فيه أسئلة جاهزة حاليًا.', network: 'تعذّر الاتصال. حاولي مرة ثانية.' };
+    if (r.error === 'closed') return message('الاختبار مغلق', 'الاختبار مغلق حاليًا.');
+    $('introErr').textContent = m[r.error] || 'صار خطأ. حاول مرة ثانية.';
+    return;
+  }
+  S.id = r.id;
+  const by = { A: [], B: [], C: [], D: [] };
+  r.questions.forEach(q => by[q.s].push(q));
+  S.qs = [].concat(shuffle(by.A), shuffle(by.B), by.C, by.D).map(q => {
+    const opts = q.o.map((t, k) => ({ t: t, k: k }));
+    return { i: q.i, s: q.s, t: q.t, p: q.p, opts: shuffle(opts) };
+  });
+  S.idx = 0; S.running = true; S.examStart = Date.now();
+  show('sQuiz');
+  renderQ();
+};
+
+/* ---------- عرض السؤال ---------- */
+function renderQ() {
+  const q = S.qs[S.idx], n = S.qs.length;
+  S.sel = null; S.qStart = Date.now(); S.qOut = 0; S.qAway = 0;
+  $('awayMsg').classList.add('hidden'); $('qErr').textContent = '';
+  $('qCount').textContent = 'سؤال ' + (S.idx + 1) + ' من ' + n;
+  $('progBar').style.width = (S.idx / n * 100) + '%';
+  $('chipSec').textContent = LABEL[q.s];
+  $('chipPts').textContent = q.p + ' للسؤال';
+  $('qText').textContent = q.t;
+  const box = $('qOpts'); box.innerHTML = '';
+  q.opts.forEach((o, di) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt';
+    b.innerHTML = '<span class="dot"></span><span></span>';
+    b.lastChild.textContent = o.t;
+    b.onclick = () => {
+      S.sel = di;
+      [...box.children].forEach(c => c.classList.remove('sel'));
+      b.classList.add('sel');
+      $('btnNext').disabled = false;
+    };
+    box.appendChild(b);
+  });
+  if (isText(q)) {
+    const a = document.createElement('textarea');
+    a.id = 'qTxt'; a.maxLength = 3000;
+    a.placeholder = q.s === 'D' ? 'نفّذ على الجهاز، ثم اكتب خطواتك بالترتيب (وأضف رابط صورة أو فيديو إن طُلب منك).' : 'اكتب إجابتك هنا…';
+    a.oninput = () => { S.sel = a.value.trim() ? a.value.trim() : null; $('btnNext').disabled = S.sel === null; };
+    box.appendChild(a);
+  }
+  $('btnNext').disabled = true;
+  $('btnNext').textContent = (S.idx === n - 1) ? 'إنهاء الاختبار' : 'التالي';
+  tick();
+}
+
+function tick() {
+  if (!S.running) return;
+  $('tQ').textContent = fmt((Date.now() - S.qStart) / 1000);
+  $('tAll').textContent = fmt((Date.now() - S.examStart) / 1000);
+}
+setInterval(tick, 500);
+
+/* ---------- التالي ---------- */
+$('btnNext').onclick = () => {
+  if (S.sel === null) return;
+  returned();
+  const q = S.qs[S.idx], pos = S.idx + 1;
+  const body = {
+    action: 'answer', id: S.id, i: q.i, a: isText(q) ? S.sel : q.opts[S.sel].k, pos: pos,
+    sec: Math.round((Date.now() - S.qStart) / 100) / 10,
+    out: S.qOut, away: Math.round(S.qAway * 10) / 10, totOut: S.totOut
+  };
+  S.pending.push(api(body).then(r => { if (!r.ok) S.failed.push(body); }));
+  if (S.idx === S.qs.length - 1) { finishExam(); return; }
+  S.idx++; renderQ();
+};
+
+/* ---------- تتبّع الخروج من الصفحة ---------- */
+function left() {
+  if (!S.running || S.awayStart) return;
+  S.awayStart = Date.now(); S.qOut++; S.totOut++;
+  $('awayMsg').classList.remove('hidden');
+}
+function returned() {
+  if (!S.awayStart) return;
+  const d = (Date.now() - S.awayStart) / 1000;
+  S.qAway += d; S.totAway += d; S.awayStart = null;
+}
+document.addEventListener('visibilitychange', () => { document.visibilityState === 'hidden' ? left() : returned(); });
+window.addEventListener('blur', left);
+window.addEventListener('focus', () => { if (document.visibilityState === 'visible') returned(); });
+window.addEventListener('beforeunload', e => { if (S.running && !S.finished) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- الإنهاء ---------- */
+async function finishExam() {
+  S.running = false;
+  returned();
+  show('sEnd');
+  $('endWait').classList.remove('hidden'); $('endRetry').classList.add('hidden'); $('endRes').classList.add('hidden');
+  await Promise.all(S.pending);
+  const again = S.failed.splice(0);
+  for (const b of again) { const r = await api(b); if (!r.ok) S.failed.push(b); }
+  if (S.failed.length) {
+    $('endWait').classList.add('hidden'); $('endRetry').classList.remove('hidden');
+    $('endErr').textContent = 'تعذّر حفظ بعض الإجابات. تأكدي من الإنترنت ثم اضغطي إعادة المحاولة (لا تقفلي الصفحة).';
+    return;
+  }
+  const r = await api({
+    action: 'finish', id: S.id, totOut: S.totOut,
+    totalSec: Math.round((Date.now() - S.examStart) / 1000), awaySec: Math.round(S.totAway)
+  });
+  if (!r.ok) {
+    $('endWait').classList.add('hidden'); $('endRetry').classList.remove('hidden');
+    $('endErr').textContent = r.error === 'expired' ? 'انتهت صلاحية المحاولة. كلمي المسؤول عن الاختبار.' : 'تعذّر حفظ النتيجة. اضغطي إعادة المحاولة (لا تقفلي الصفحة).';
+    if (r.error === 'expired') $('btnRetry').classList.add('hidden'); else $('btnRetry').classList.remove('hidden');
+    return;
+  }
+  S.finished = true;
+  $('endWait').classList.add('hidden'); $('endRetry').classList.add('hidden'); $('endRes').classList.remove('hidden');
+  $('scoreNum').textContent = r.score;
+  $('scoreMax').textContent = 'من ' + r.autoMax;
+  $('verdict').textContent = 'تم تسليم الاختبار';
+  $('subLine').textContent = 'هذه درجة الاختيار والترتيب فقط. النتيجة النهائية بعد تصحيح المكتوب والعملي (' + r.manualMax + ' درجة).';
+  const tb = $('byBody'); tb.innerHTML = '';
+  ['A', 'B'].forEach(k => {
+    if (!r.by[k] || !r.by[k].t) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + LABEL[k] + '</td><td>' + r.by[k].c + ' من ' + r.by[k].t + '</td>';
+    tb.appendChild(tr);
+  });
+}
+$('btnRetry').onclick = finishExam;
+
+boot();
+</script>
+</body>
+</html>

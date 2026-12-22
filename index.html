@@ -167,8 +167,12 @@ td:last-child,th:last-child{text-align:center}
       <button class="btn" id="btnRetry">إعادة المحاولة</button>
     </div>
     <div id="endRes" class="hidden">
-      <div class="verdict">بانتظار التصحيح</div>
-      <div class="sub">تم تسليم الاختبار، والنتيجة النهائية تحدد بعد ما يصحح المقيّم الأسئلة المكتوبة والعملية.</div>
+      <div class="verdict">المجموع الكلي: بانتظار التصحيح</div>
+      <div class="sub" id="subLine"></div>
+      <table>
+        <thead><tr><th>القسم</th><th>النتيجة</th></tr></thead>
+        <tbody id="byBody"></tbody>
+      </table>
       <p class="done">تم حفظ إجاباتك. تقدر تقفل الصفحة.</p>
     </div>
   </div>
@@ -239,7 +243,7 @@ async function boot() {
       d.innerHTML = '<b>' + j.counts[k] + '</b>' + LABEL[k] + ' · ' + pw(j.pts[k]) + ' للسؤال';
       ul.appendChild(d);
     });
-    $('rulesP').innerHTML = j.total + ' سؤال: اختيار من متعدد، وترتيب خطوات، وأسئلة مكتوبة، وأسئلة تطبيقية توضّح فيها الخطوات. سؤال واحد بالشاشة، وما تقدر ترجع للسؤال اللي قبله. الوقت يُحسب لكل سؤال وللاختبار كامل، والمكتوب والعملي يصححه المقيّم، والنتيجة تتحدد بعد التصحيح. <strong>الخروج من صفحة الاختبار (تبويب ثاني أو تطبيق ثاني) يُسجَّل لكل سؤال.</strong>';
+    $('rulesP').innerHTML = j.total + ' سؤال: اختيار من متعدد، وترتيب خطوات، وأسئلة مكتوبة، وأسئلة تطبيقية توضّح فيها الخطوات. سؤال واحد بالشاشة، وما تقدر ترجع للسؤال اللي قبله. الوقت يُحسب لكل سؤال وللاختبار كامل، ودرجة الاختيار والترتيب تظهر بعد ما تخلص، والمكتوب والتطبيقي يصححه المقيّم. <strong>الخروج من صفحة الاختبار (تبويب ثاني أو تطبيق ثاني) يُسجَّل لكل سؤال.</strong>';
     $('introBody').classList.add('hidden');
     $('introForm').classList.remove('hidden');
   } catch (e) {
@@ -377,6 +381,18 @@ async function finishExam() {
   }
   S.finished = true;
   $('endWait').classList.add('hidden'); $('endRetry').classList.add('hidden'); $('endRes').classList.remove('hidden');
+  $('subLine').textContent = 'النتيجة النهائية تتحدد بعد تصحيح المكتوب والتطبيقي.';
+  const tb = $('byBody'); tb.innerHTML = '';
+  ['A', 'B', 'C', 'D'].forEach(k => {
+    if (!S.qs.some(q => q.s === k)) return;
+    const auto = k === 'A' || k === 'B';
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + LABEL[k] + '</td><td>' + (auto && r.by[k] ? r.by[k].c + ' صح من ' + r.by[k].t : 'بانتظار التصحيح') + '</td>';
+    tb.appendChild(tr);
+  });
+  const total = document.createElement('tr');
+  total.innerHTML = '<td><strong>المجموع</strong></td><td><strong>بانتظار التصحيح</strong></td>';
+  tb.appendChild(total);
 }
 $('btnRetry').onclick = finishExam;
 

@@ -161,19 +161,14 @@ td:last-child,th:last-child{text-align:center}
 <div class="wrap hidden" id="sEnd">
   <div class="card">
     <h2 id="endTitle">انتهى الاختبار</h2>
-    <div id="endWait"><p><span class="spin"></span>جاري تصحيح الإجابات وحفظ النتيجة…</p></div>
+    <div id="endWait"><p><span class="spin"></span>جاري حفظ الإجابات…</p></div>
     <div id="endRetry" class="hidden">
       <p class="err" id="endErr"></p>
       <button class="btn" id="btnRetry">إعادة المحاولة</button>
     </div>
     <div id="endRes" class="hidden">
-      <div class="score" id="scoreBox"><b id="scoreNum">0</b><small id="scoreMax"></small></div>
-      <div class="verdict" id="verdict"></div>
-      <div class="sub" id="subLine"></div>
-      <table>
-        <thead><tr><th>القسم</th><th>الصحيح</th></tr></thead>
-        <tbody id="byBody"></tbody>
-      </table>
+      <div class="verdict">بانتظار التصحيح</div>
+      <div class="sub">تم تسليم الاختبار، والنتيجة النهائية تحدد بعد ما يصحح المقيّم الأسئلة المكتوبة والعملية.</div>
       <p class="done">تم حفظ إجاباتك. تقدر تقفل الصفحة.</p>
     </div>
   </div>
@@ -244,7 +239,7 @@ async function boot() {
       d.innerHTML = '<b>' + j.counts[k] + '</b>' + LABEL[k] + ' · ' + pw(j.pts[k]) + ' للسؤال';
       ul.appendChild(d);
     });
-    $('rulesP').innerHTML = j.total + ' سؤال: اختيار من متعدد، وترتيب خطوات، وأسئلة مكتوبة، وتطبيق عملي على الجهاز. سؤال واحد بالشاشة، وما تقدر ترجع للسؤال اللي قبله. الوقت يُحسب لكل سؤال وللاختبار كامل، ودرجة الاختيار والترتيب تظهر بعد ما تخلص، والمكتوب والعملي يصححه المقيّم. <strong>الخروج من صفحة الاختبار (تبويب ثاني أو تطبيق ثاني) يُسجَّل لكل سؤال.</strong>';
+    $('rulesP').innerHTML = j.total + ' سؤال: اختيار من متعدد، وترتيب خطوات، وأسئلة مكتوبة، وتطبيق عملي على الجهاز. سؤال واحد بالشاشة، وما تقدر ترجع للسؤال اللي قبله. الوقت يُحسب لكل سؤال وللاختبار كامل، والمكتوب والعملي يصححه المقيّم، والنتيجة تتحدد بعد التصحيح. <strong>الخروج من صفحة الاختبار (تبويب ثاني أو تطبيق ثاني) يُسجَّل لكل سؤال.</strong>';
     $('introBody').classList.add('hidden');
     $('introForm').classList.remove('hidden');
   } catch (e) {
@@ -382,17 +377,6 @@ async function finishExam() {
   }
   S.finished = true;
   $('endWait').classList.add('hidden'); $('endRetry').classList.add('hidden'); $('endRes').classList.remove('hidden');
-  $('scoreNum').textContent = r.score;
-  $('scoreMax').textContent = 'من ' + r.autoMax;
-  $('verdict').textContent = 'تم تسليم الاختبار';
-  $('subLine').textContent = 'هذه درجة الاختيار والترتيب فقط. النتيجة النهائية بعد تصحيح المكتوب والعملي (' + r.manualMax + ' درجة).';
-  const tb = $('byBody'); tb.innerHTML = '';
-  ['A', 'B'].forEach(k => {
-    if (!r.by[k] || !r.by[k].t) return;
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>' + LABEL[k] + '</td><td>' + r.by[k].c + ' من ' + r.by[k].t + '</td>';
-    tb.appendChild(tr);
-  });
 }
 $('btnRetry').onclick = finishExam;
 

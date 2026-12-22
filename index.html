@@ -344,11 +344,13 @@ function left() {
   if (!S.running || S.awayStart) return;
   S.awayStart = Date.now(); S.qOut++; S.totOut++;
   $('awayMsg').classList.remove('hidden');
+  api({ action: 'away', id: S.id, away: true, totOut: S.totOut }, 1);
 }
 function returned() {
   if (!S.awayStart) return;
   const d = (Date.now() - S.awayStart) / 1000;
   S.qAway += d; S.totAway += d; S.awayStart = null;
+  if (S.running) api({ action: 'away', id: S.id, away: false, totOut: S.totOut }, 1);
 }
 document.addEventListener('visibilitychange', () => { document.visibilityState === 'hidden' ? left() : returned(); });
 window.addEventListener('blur', left);
